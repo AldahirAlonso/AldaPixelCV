@@ -37,7 +37,30 @@ public class SkillsController {
             model.addAttribute("skill", skill);
             return "skill-detail";
         }
-        return "redirect:/";
+        return "redirect:/skills";
+    }
+
+    @GetMapping("/{name}/{level}")
+    public String showFilteredSkill(@PathVariable String name, @PathVariable String level, Model model) {
+        List<Skill> skillsFilter = skills.stream()
+                .filter(skill -> skill.getName().equalsIgnoreCase(name)
+                                    && skill.getLevel().equalsIgnoreCase(level)
+                )
+                .toList();
+        model.addAttribute("skills", skillsFilter);
+        model.addAttribute("filterMessage", "Filtro: " + name + " - " + level);
+        return "skills";
+    }
+
+    @GetMapping("/{name}")
+    public String showFilteredSkill(@PathVariable String name, Model model) {
+        List<Skill> skillsFilter = skills.stream()
+                .filter(skill -> skill.getName().equalsIgnoreCase(name)
+                )
+                .toList();
+        model.addAttribute("skills", skillsFilter);
+        model.addAttribute("filterMessage", "Filtro: " + name);
+        return "skills";
     }
 
     @GetMapping("/new")
